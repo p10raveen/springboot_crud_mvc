@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+</head>
+<body>
+<div class="container">
+    <div class="row">
+        <div class="col-md-4"></div>
+        <div class="col-md-4">
+            <fieldset>
+                <legend>Employee New Registration</legend>
+                <form th:action="@{/employee/save}" th:object="${employee}" method="post">
+                    <input type="text" th:field="*{first_name}" class="form-control" placeholder="First name" /><br>
+                    <input type="text" th:field="*{last_name}" class="form-control" placeholder="Last name" /><br>
+                    <input type="email" th:field="*{email}" class="form-control" placeholder="name@example.com" /><br>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <a th:href="@{/employee}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </fieldset>
+        </div>
+        <div class="col-md-4"></div>
+    </div>
+</div>
+</body>
+</html>
